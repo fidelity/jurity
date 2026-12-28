@@ -225,7 +225,7 @@ class CTR(_BaseRecommenders):
         # merge with sorted_clicks and impute with 0 to include the non-matches
         sorted_clicks = sorted_clicks.merge(matches[[Constants.inverse_propensity]],
                                             how='left', left_index=True, right_index=True)
-        sorted_clicks[Constants.inverse_propensity].fillna(0, inplace=True)
+        sorted_clicks[Constants.inverse_propensity] = sorted_clicks[Constants.inverse_propensity].fillna(0)
 
         ips = sorted_clicks[Constants.inverse_propensity].values
 
@@ -242,7 +242,7 @@ class CTR(_BaseRecommenders):
         # merge with sorted_clicks and impute correction with 0 to include the non-matches for DR calculation
         sorted_clicks = sorted_clicks.merge(matches[[Constants.ips_correction]],
                                             how='left', left_index=True, right_index=True)
-        sorted_clicks[Constants.ips_correction].fillna(0, inplace=True)
+        sorted_clicks[Constants.ips_correction] = sorted_clicks[Constants.ips_correction].fillna(0)
 
         # DR = predicted + propensity correction
         sorted_clicks[Constants.estimate] = sorted_clicks[self.value_column] + sorted_clicks[Constants.ips_correction]
