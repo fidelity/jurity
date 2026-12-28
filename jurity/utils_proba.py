@@ -198,7 +198,8 @@ def unpack_bootstrap(df: pd.DataFrame, stat_name: str, membership_labels: List[i
     v = stats.index.values
     if len(v) != 2 or len(membership_labels) > 1:
         raise ValueError("Unpacking for probabilistic results only enabled for binary metrics.")
-    return stats.loc[v[membership_labels], stat_name][0], stats.loc[np.delete(v, membership_labels), stat_name][0]
+    return (stats.loc[v[membership_labels], stat_name].iloc[0],
+            stats.loc[np.delete(v, membership_labels), stat_name].iloc[0])
 
 
 class BiasCalculator:
