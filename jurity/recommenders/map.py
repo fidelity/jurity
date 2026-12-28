@@ -129,6 +129,7 @@ class MAP(_BaseRecommenders):
         merged = sorted_clicks.join(actual_clicks.set_index([self._user_id_column, self._item_id_column]),
                                     rsuffix='_ac')
         merged = merged.fillna(False)
+        merged[f'{self.click_column}_ac'] = merged[f'{self.click_column}_ac'].astype(bool)
         merged = merged[merged.index.isin(users, level=0)]  # Only look at users who have both clicks and predictions
 
         # Calculate Precision@n for all n in [1, k]. If the item at rank n is not relevant for a user,
